@@ -20,18 +20,18 @@ This repository documents my progression from classical machine learning to deep
 Implemented linear regression as a foundation for exploring how linear transformations are used in neural networks, with an emphasis on the analytical view.
 
 Implemented:
-- Least squares regression via closed-form solution and gradient descent
-- Ridge regression closed-form solution
-- Cross-validation for selecting optimal ridge lambda and comparing RMSE across methods
+- Least squares regression via closed form solution and gradient descent
+- Ridge regression closed form solution
+- Cross validation for selecting optimal ridge lambda and comparing RMSE across methods
 - Bootstrap resampling to study how ridge regression affects parameter variance and generalisation
 
 Dataset: Kaggle abalone dataset, predicting number of rings (a proxy for age). Features standardised via z-score normalisation.
 
 I learned: 
-- The geometric intuition behind the closed-form solution
+- The geometric intuition behind the closed form solution
 - How ridge regression reduces parameter variance
-- How multicollinearity causes ill-conditioning and unstable parameters
-- How cross-validation helps with limited data.
+- How multicollinearity causes ill conditioning and unstable parameters
+- How cross validation helps with limited data.
 
 ## Logistic Regression
 
@@ -39,14 +39,14 @@ Implemented multiclass logistic regression from first principles, building on th
 
 Implemented:
 - Multiclass logistic regression trained via gradient descent, fully vectorised
-- Numerically stable softmax and cross-entropy loss
+- Numerically stable softmax and cross entropy loss
 - Training loss visualisation and accuracy evaluation
 
-Dataset: Kaggle Phone Price Range dataset (four price classes), z-score normalised.
+Dataset: Kaggle Phone Price Range dataset (four price classes), z score normalised.
 
 I learned: 
 - The probabilistic interpretation of logistic regression
-- The derivation of the cross-entropy gradient
+- The derivation of the cross entropy gradient
 - Why numerical stability matters in softmax.
 
 ## Autograd
@@ -65,19 +65,19 @@ Built an MLP architecture from scratch, using the autograd engine for backpropag
 Implemented:
 - `Linear` and `ReLU` modules
 - A `Sequential` container composing them into an MLP
-- Full-batch and mini-batch gradient descent training
+- Full batch and mini batch gradient descent training
 
 Trained on the same phone price dataset as the logistic regression model.
 
 I learned: 
 - Why ReLU is preferred over tanh/sigmoid (vanishing gradients)
-- How non-linearities make the loss landscape non-convex
+- How non linearities make the loss landscape non convex
 - The importance of Xavier initialisation
-- Why SGD helps in non-convex optimisation.
+- Why SGD helps in non convex optimisation.
 
 ## Optimisers
 
-Implemented and compared a range of gradient-based optimisers on an image classification task (Fashion-MNIST).
+Implemented and compared a range of gradient based optimisers on an image classification task (Fashion-MNIST).
 
 Implemented: 
 - Momentum
@@ -88,22 +88,22 @@ Implemented:
 
 Adam achieved the best validation accuracy (89.0%) and lowest validation loss, followed closely by RMSProp and Adadelta; SGD converged slowest and generalised worst (81.3% accuracy).
 
-![Optimiser convergence comparison on Fashion-MNIST](Experimental%20results/Optimiser_comparison.png)
+![Optimiser convergence comparison on Fashion MNIST](Experimental%20results/Optimiser_comparison.png)
 
 I learned: 
-- The importance behind adaptive per-parameter learning rates (Adagrad/RMSProp/Adadelta)
+- The importance behind adaptive per parameter learning rates (Adagrad/RMSProp/Adadelta)
 - Why momentum reduces oscillations
 - How Adam combines both.
 
 ## Transformer
 
-Implemented multi-head self attention and a character-level transformer language model from scratch, trained on Tiny Shakespeare, using the same autograd engine as the rest of the project.
+Implemented multi head self attention and a character level transformer language model from scratch, trained on Tiny Shakespeare, using the same autograd engine as the rest of the project.
 
 Implemented:
-- Single-head and multi-head self attention with causal masking
+- Single head and multi head self attention with causal masking
 - Positional + token embeddings, layer normalisation and residual connections
 - A full transformer block (attention, layer norm and FFN) and a stacked transformer model
-- A transformer-specific training loop that samples context windows while preserving token order
+- A transformer specific training loop that samples context windows while preserving token order
 
 ### Ablation study
 
@@ -123,9 +123,9 @@ Removing residual connections yielded the worst performance, the model failed to
 I learned: 
 - Residual connections provide a direct path backward, reducing the affect vanishing gradients have on the training
 - Layer normalisation primarily aids optimisation stability rather than model capacity
-- Self-attention has no inherent notion of token order/position, positional embeddings are what supply it.
+- Self attention has no inherent notion of token order/position, positional embeddings are what supply it.
 
-**Generated samples.** Each model was prompted with `"Juliet!"` and used to generate 200 characters. The degradation matches the loss table closely — the standard model produces recognisable word fragments and character names, while removing residual connections collapses generation into near-random symbols:
+**Generated samples.** Each model was prompted with `"Juliet!"` and used to generate 200 characters. The degradation matches the loss table closely the standard model produces recognisable word fragments and character names, while removing residual connections collapses generation into near random symbols:
 
 <table>
 <tr><th>Standard Transformer</th><th>No positional embeddings</th></tr>
@@ -190,6 +190,6 @@ ZNzsIxEkivNm;yF??B mj-q, bjmmcIjimYc&fmJj
 </td></tr>
 </table>
 
-The standard and no-positional-embeddings models both produce roughly English-shaped tokens with occasional real words and character-name-like capitalised fragments; without layer norm the output is noticeably less structured; without residual connections the model fails to learn any character-level structure at all, generating what is effectively noise.
+The standard and no positional embeddings models both produce roughly English shaped tokens with occasional real words and character name like capitalised fragments; without layer norm the output is noticeably less structured; without residual connections the model fails to learn any character-level structure at all, generating what is effectively noise.
 
 A full write-up of the methodology, gradient-checking results for the autograd engine, and complete experimental results is available in [`Transformer_From_Scratch_Report.pdf`](Report/Transformer_From_Scratch_Report.pdf).
