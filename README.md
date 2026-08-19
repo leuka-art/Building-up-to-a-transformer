@@ -31,14 +31,14 @@ I learned:
 - The geometric intuition behind the closed form solution
 - How ridge regression reduces parameter variance
 - How multicollinearity causes ill conditioning and unstable parameters
-- How cross validation helps with limited data.
+- How cross validation helps with limited data
 
 ## Logistic Regression
 
-Implemented multiclass logistic regression from first principles, building on the linear model with softmax and gradient descent (no closed-form solution here).
+Implemented multiclass logistic regression from first principles, building on the linear model with softmax and gradient descent (no closed-form solution exists for this).
 
 Implemented:
-- Multiclass logistic regression trained via gradient descent, fully vectorised
+- Multiclass logistic regression trained via gradient descent using NumPy arrays
 - Numerically stable softmax and cross entropy loss
 - Training loss visualisation and accuracy evaluation
 
@@ -47,7 +47,7 @@ Dataset: Kaggle Phone Price Range dataset (four price classes), z score normalis
 I learned: 
 - The probabilistic interpretation of logistic regression
 - The derivation of the cross entropy gradient
-- Why numerical stability matters in softmax.
+- Why numerical stability matters in softmax
 
 ## Autograd
 
@@ -56,7 +56,7 @@ Implemented a scalar autograd engine (micrograd, following Karpathy's approach) 
 I learned: 
 - How forward/backward passes combine with the chain rule
 - How to represent computation as a graph and topologically sort it via DFS
-- How to propagate gradients correctly through broadcasting.
+- How to propagate gradients correctly through broadcasting
 
 ## Multi Layer Perceptron (MLP)
 
@@ -71,9 +71,9 @@ Trained on the same phone price dataset as the logistic regression model.
 
 I learned: 
 - Why ReLU is preferred over tanh/sigmoid (vanishing gradients)
-- How non linearities make the loss landscape non convex
-- The importance of Xavier initialisation
-- Why SGD helps in non convex optimisation.
+- How non linearities make the loss function non convex
+- The importance of Xavier initialisation (gradients can blow up for example)
+- Why SGD helps in non convex optimisation
 
 ## Optimisers
 
@@ -93,7 +93,7 @@ Adam achieved the best validation accuracy (89.0%) and lowest validation loss, f
 I learned: 
 - The importance behind adaptive per parameter learning rates (Adagrad/RMSProp/Adadelta)
 - Why momentum reduces oscillations
-- How Adam combines both.
+- How Adam combines both
 
 ## Transformer
 
@@ -109,23 +109,23 @@ Implemented:
 
 To understand the importance of each architectural component, I ran a controlled ablation study: removing positional embeddings, layer normalisation, and residual connections one at a time from an otherwise identical baseline (1 block, 4 heads, embedding dim 64, context length 64), and comparing training/validation loss and generated text.
 
-| Model                     | Train Loss | Val Loss |
-|---------------------------|:----------:|:--------:|
-| Standard Transformer      | 2.223      | 2.313    |
-| No positional embeddings  | 2.327      | 2.439    |
-| No layer normalisation    | 2.331      | 2.496    |
-| No residual connections   | 4.710      | 4.700    |
+| Model                     | Train Loss | Test Loss |
+|---------------------------|:----------:|:---------:|
+| Standard Transformer      | 2.223      | 2.313     |
+| No positional embeddings  | 2.327      | 2.439     |
+| No layer normalisation    | 2.331      | 2.496     |
+| No residual connections   | 4.710      | 4.700     |
 
 ![Training loss for the baseline transformer vs each ablated model](Experimental%20results/Transformer_study.png)
 
-Removing residual connections yielded the worst performance, the model failed to learn, with loss similar to initialisation and generated text collapsing into noise. Positional embeddings and layer normalisation each caused a smaller but consistent drop in performance; without positional information, the model could only rely on local character patterns. Without layer norm, training was less stable and converged slower.
+Removing residual connections yielded the worst performance; the model failed to learn, with losses similar to initialisation and generated text being essentially noise. Positional embeddings and layer normalisation each caused a smaller but consistent drop in performance; without positional information, the model could likely only rely on local character patterns. Without layer norm, training was less stable and converged slower. That being said, the small scale of this experiment limits the conclusions I can make.
 
 I learned: 
 - Residual connections provide a direct path backward, reducing the affect vanishing gradients have on the training
 - Layer normalisation primarily aids optimisation stability rather than model capacity
 - Self attention has no inherent notion of token order/position, positional embeddings are what supply it.
 
-**Generated samples.** Each model was prompted with `"Juliet!"` and used to generate 200 characters. The degradation matches the loss table closely the standard model produces recognisable word fragments and character names, while removing residual connections collapses generation into near random symbols:
+**Generated samples.** Each model was prompted with `"Juliet!"` and used to generate 200 characters. The degradation matches the loss table closely; the standard model produces recognisable word fragments and character names, while removing residual connections results in generation which is basically random symbols:
 
 <table>
 <tr><th>Standard Transformer</th><th>No positional embeddings</th></tr>
@@ -190,6 +190,6 @@ ZNzsIxEkivNm;yF??B mj-q, bjmmcIjimYc&fmJj
 </td></tr>
 </table>
 
-The standard and no positional embeddings models both produce roughly English shaped tokens with occasional real words and character name like capitalised fragments; without layer norm the output is noticeably less structured; without residual connections the model fails to learn any character-level structure at all, generating what is effectively noise.
+The standard and no positional embeddings models both produce roughly English like outputs with occasional real words and name like character capitalisation; without layer norm the output is noticeably less structured; without residual connections the model fails to learn any character level structure at all, generating what is effectively noise.
 
 A full write-up of the methodology, gradient-checking results for the autograd engine, and complete experimental results is available in [`Transformer_From_Scratch_Report.pdf`](Report/Transformer_From_Scratch_Report.pdf).
